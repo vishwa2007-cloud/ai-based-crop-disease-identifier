@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #fafbf8;
+  --surface: #f1f5ee;
+  --surface-raised: #ffffff;
+  --border-hairline: #d6e2d2;
+  --border-strong: #b6cab0;
+  --ink-primary: #133825;
+  --ink-secondary: #395544;
+  --ink-muted: #5d7466;
+  --leaf-primary: #1c6438;
+  --leaf-primary-hover: #154e2b;
+  --leaf-soft: #e6f1e8;
+  --harvest-accent: #9f6711;
+  --harvest-soft: #fbf3e2;
+  --alert-clay: #9c2f24;
+  --alert-soft: #fbecea;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    font-family: "Noto Sans Tamil", "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+  }
+
+  html[data-lang="en"] body {
+    font-family: "Manrope", system-ui, sans-serif;
+  }
+
+  html[data-lang="ta"] body {
+    font-family: "Noto Sans Tamil", "Manrope", system-ui, sans-serif;
+  }
+
+  html[data-lang="te"] body {
+    font-family: "Noto Sans Telugu", "Manrope", system-ui, sans-serif;
+  }
+
+  html[data-lang="kn"] body {
+    font-family: "Noto Sans Kannada", "Manrope", system-ui, sans-serif;
+  }
+
+  html[data-lang="ml"] body {
+    font-family: "Noto Sans Malayalam", "Manrope", system-ui, sans-serif;
+  }
+
+  html[data-lang="hi"] body {
+    font-family: "Noto Sans Devanagari", "Manrope", system-ui, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Noto Serif Tamil", "Fraunces", Georgia, serif;
+  text-wrap: balance;
+}
+
+html[data-lang="en"] .font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+html[data-lang="ta"] .font-display {
+  font-family: "Noto Serif Tamil", "Fraunces", Georgia, serif;
+}
+
+html[data-lang="te"] .font-display {
+  font-family: "Noto Sans Telugu", "Fraunces", serif;
+}
+
+html[data-lang="kn"] .font-display {
+  font-family: "Noto Sans Kannada", "Fraunces", serif;
+}
+
+html[data-lang="ml"] .font-display {
+  font-family: "Noto Sans Malayalam", "Fraunces", serif;
+}
+
+html[data-lang="hi"] .font-display {
+  font-family: "Noto Sans Devanagari", "Fraunces", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fadeLift {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-lift {
+  animation: fadeLift 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.scan-beam {
+  animation: scanSweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  transform-origin: center bottom;
+  animation: wavePulse 0.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.glass-botanical {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(28, 100, 56, 0.14);
+}
+
+/* Hide scrollbars cleanly for horizontal language picker on small phones */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

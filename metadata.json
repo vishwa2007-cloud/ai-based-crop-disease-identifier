@@ -1,0 +1,6 @@
+{
+  "name": "பயிர் மொழி (Paiyir Mozhi)",
+  "description": "Multilingual AI crop disease detection, remedies, recovery tracking, and verified agricultural expert advisory platform designed for Tamil-speaking and Indian farmers.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
